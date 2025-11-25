@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestion des idées, thèmes et activités pour l'assmat">
+    <title>Idées & Thèmes</title>
+    <link rel="stylesheet" href="css/ideas.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="back-link" aria-label="Retourner à la page d'accueil">← Retour</a>
+        <h1>Idées & Thèmes</h1>
+    </header>
+
+    <main>
+        <!-- Section Thèmes -->
+        <section class="theme-section" aria-labelledby="theme-heading">
+            <h2 id="theme-heading">Gérer les thèmes</h2>
+            <form id="theme-form" novalidate>
+                <fieldset>
+                    <legend class="sr-only">Créer un nouveau thème</legend>
+                    <div class="form-group">
+                        <label for="theme-name" class="required">Nom du thème :</label>
+                        <input type="text" id="theme-name" name="theme-name" placeholder="Ex: Animaux de la jungle" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="theme-color">Couleur :</label>
+                        <input type="color" id="theme-color" name="theme-color" value="#ff9800">
+                    </div>
+                    <div class="form-group">
+                        <label for="theme-start-date">Date de début :</label>
+                        <input type="date" id="theme-start-date" name="theme-start-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="theme-end-date">Date de fin :</label>
+                        <input type="date" id="theme-end-date" name="theme-end-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="theme-image-upload">Image du thème (optionnel) :</label>
+                        <input type="file" id="theme-image-upload" name="theme-image-upload" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter un thème</button>
+                    <span id="theme-error" class="error-message" role="alert" aria-live="assertive"></span>
+                </fieldset>
+            </form>
+            <div id="themes-list" aria-live="polite" aria-label="Liste des thèmes"></div>
+        </section>
+
+        <!-- Section Activités -->
+        <section class="activity-creation-section" aria-labelledby="activity-heading">
+            <h2 id="activity-heading">Ajouter une activité</h2>
+            <form id="activity-form" novalidate>
+                <fieldset>
+                    <legend class="sr-only">Créer une nouvelle activité</legend>
+                    <div class="form-group">
+                        <label for="activity-title" class="required">Titre de l'activité :</label>
+                        <input type="text" id="activity-title" name="activity-title" placeholder="Ex: Peinture avec les doigts" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="activity-description">Description :</label>
+                        <textarea id="activity-description" name="activity-description" placeholder="Décrivez l'activité..." rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age-range">Tranche d'âge :</label>
+                        <select id="age-range" name="age-range">
+                            <option value="">-- Choisir une tranche d'âge --</option>
+                            <option value="1-2 ans">1-2 ans</option>
+                            <option value="2-3 ans">2-3 ans</option>
+                            <option value="3-4 ans">3-4 ans</option>
+                            <option value="4-5 ans">4-5 ans</option>
+                            <option value="5-6 ans">5-6 ans</option>
+                            <option value="custom">Personnalisé...</option>
+                        </select>
+                        <input type="text" id="custom-age-input" name="custom-age-input" class="hidden" placeholder="Précisez la tranche d'âge..." aria-label="Tranche d'âge personnalisée">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity-image-upload">Capture d'écran de l'activité :</label>
+                        <input type="file" id="activity-image-upload" name="activity-image-upload" accept="image/*">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity-material">Matériel nécessaire :</label>
+                        <textarea id="activity-material" name="activity-material" placeholder="Liste du matériel..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity-theme-select">Thème :</label>
+                        <select id="activity-theme-select" name="activity-theme-select">
+                            <option value="">-- Sélectionner un thème --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="save-local-btn" class="btn btn-primary">Sauvegarder l'activité</button>
+                        <button type="button" id="publish-btn" class="btn btn-secondary">Publier sur le Réseau</button>
+                    </div>
+                    <span id="activity-error" class="error-message" role="alert" aria-live="assertive"></span>
+                </fieldset>
+            </form>
+        </section>
+        
+        <!-- Section Mes Activités -->
+        <section class="activity-section" aria-labelledby="my-activities-heading">
+            <h2 id="my-activities-heading">Mes activités</h2>
+            <div id="filter-buttons" role="toolbar" aria-label="Filtres d'activités"></div>
+            <div id="activities-list" aria-live="polite" aria-label="Liste des activités"></div>
+        </section>
+    </main>
+
+    <script src="js/ideas.js"></script>
+</body>
+</html>
+

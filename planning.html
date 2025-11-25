@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Planning hebdomadaire des activités pour l'assmat">
+    <title>Planning Hebdomadaire - SUPERmam</title>
+    <link rel="stylesheet" href="css/planning.css"> 
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffb347">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="back-link" aria-label="Retourner à l'accueil">← Retour</a>
+        <h1>Planning Hebdomadaire</h1>
+    </header>
+
+    <main>
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <button id="prev-week-btn" class="nav-btn" aria-label="Semaine précédente">← Semaine Préc.</button>
+                <h2 id="current-week-range" aria-live="polite"></h2>
+                <button id="next-week-btn" class="nav-btn" aria-label="Semaine suivante">Semaine Suiv. →</button>
+            </div>
+            
+            <div class="timetable-grid">
+                <div class="time-column-header">Heure</div>
+                <div class="days-header" id="days-header-row" role="row"></div>
+                
+                <div id="timetable-body" role="rowgroup"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Popup Modale -->
+    <div id="popup" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="popup-date">
+        <div class="popup-content">
+            <button class="close-btn" aria-label="Fermer la modale">&times;</button>
+            <h3 id="popup-date"></h3>
+            
+            <!-- Affichage des détails de l'activité -->
+            <div id="activity-info-display" class="info-display hidden" role="region" aria-label="Détails de l'activité">
+                <!-- Image de l'activité -->
+                <div class="activity-image-container" id="activity-image-container">
+                    <img id="activity-image" src="" alt="Image de l'activité" class="activity-image-popup">
+                </div>
+
+                <div class="info-item">
+                    <strong>Activité :</strong>
+                    <span id="activity-name">-</span>
+                </div>
+                <div class="info-item">
+                    <strong id="activity-age-range">-</strong>
+                </div>
+                <div class="info-item">
+                    <strong>Description :</strong>
+                    <span id="activity-description">-</span>
+                </div>
+                <div class="info-item">
+                    <strong id="activity-material">-</strong>
+                </div>
+            </div>
+
+            <!-- Formulaire de planification -->
+            <form id="activity-form" class="activity-form" novalidate>
+                <fieldset>
+                    <legend class="sr-only">Planifier une activité</legend>
+                    
+                    <div class="form-group">
+                        <label for="activity-select">Activité enregistrée :</label>
+                        <select id="activity-select" name="activity-select" required aria-required="true">
+                            <option value="">-- Choisir une activité enregistrée --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="start-time">Début :</label>
+                        <input type="time" id="start-time" name="start-time" value="09:00" required aria-required="true">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end-time">Fin :</label>
+                        <input type="time" id="end-time" name="end-time" value="10:00" required aria-required="true">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="save-activity-btn" class="btn btn-primary">Planifier l'activité</button>
+                        <button type="button" id="delete-activity-btn" class="btn btn-danger hidden" aria-label="Supprimer cette activité">Supprimer</button>
+                    </div>
+
+                    <span id="form-error" class="error-message" role="alert" aria-live="assertive"></span>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/storage-sync.js"></script>
+    <script src="js/agenda.js"></script>
+</body>
+</html>
